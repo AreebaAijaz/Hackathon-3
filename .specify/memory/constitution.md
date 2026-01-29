@@ -1,55 +1,209 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 → 1.0.0 (MAJOR: Initial constitution for Hackathon III project)
+- Added Principles:
+  - I. Skills as Product
+  - II. Token Efficiency
+  - III. Cross-Agent Compatibility
+  - IV. Agentic Autonomy
+  - V. AAIF Standards Compliance
+  - VI. Documentation Completeness
+- Added Sections:
+  - Skills Development Standards
+  - LearnFlow Application Standards
+  - Constraints & Quality Gates
+  - Governance
+- Templates requiring updates:
+  - `.specify/templates/plan-template.md` - ✅ No changes needed (generic structure)
+  - `.specify/templates/spec-template.md` - ✅ No changes needed (generic structure)
+  - `.specify/templates/tasks-template.md` - ✅ No changes needed (generic structure)
+- Follow-up TODOs: None
+-->
+
+# Hackathon III - Reusable Intelligence and Cloud-Native Mastery Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Skills as Product
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Skills are the primary deliverable of this project. Every skill MUST be:
+- **Autonomous**: Executable from a single prompt without manual intervention
+- **Token-efficient**: Minimal context consumption (target: 80-98% reduction vs traditional approaches)
+- **Cross-agent compatible**: Functional on both Claude Code and Goose without modification
+- **Self-contained**: No external dependencies that break portability
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: The hackathon's value proposition is demonstrating reusable AI agent skills. Skills that require manual steps or agent-specific modifications fail this core mission.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Token Efficiency
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All skills MUST use the MCP Code Execution pattern to achieve 80-98% token reduction. This requires:
+- **SKILL.md**: Contains minimal instructions (~100 tokens maximum)
+- **scripts/**: Execute but NEVER load into agent context (0 tokens in conversation)
+- **REFERENCE.md**: Loaded only on-demand when agent requires additional context
+- **MCP calls**: MUST occur INSIDE scripts, NOT in agent context
 
-### [PRINCIPLE_6_NAME]
+**Rationale**: Token efficiency directly impacts cost, speed, and complexity ceiling. Traditional approaches waste context on code that should execute silently.
 
+### III. Cross-Agent Compatibility
 
-[PRINCIPLE__DESCRIPTION]
+Every skill MUST work identically on Claude Code AND Goose. This requires:
+- **No direct MCP server integration** in agent configuration files
+- **Standard script interfaces**: bash/python scripts with stdin/stdout/stderr contracts
+- **Agent-agnostic prompts**: SKILL.md instructions work regardless of underlying model
+- **Verification on both agents** before marking skill complete
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Reusable intelligence means agent-portable intelligence. Vendor lock-in defeats the purpose of a skills library.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Agentic Autonomy
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Single prompt to deployment with zero manual intervention MUST be achievable:
+- **No interactive prompts** that require human intervention mid-execution
+- **Declarative configuration**: Skills accept parameters upfront, not through dialogue
+- **Fail-fast with clear errors**: If autonomy breaks, error messages must be actionable
+- **Commit messages MUST reflect agentic workflow** (e.g., "Claude: deployed X using Y skill")
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Manual intervention breaks the autonomy promise. An agent that requires hand-holding is not demonstrating reusable intelligence.
+
+### V. AAIF Standards Compliance
+
+All deliverables MUST follow Agentic AI Foundation (AAIF) standards:
+- **AGENTS.md files**: Auto-generated by skills, not manually written
+- **Skill structure**: SKILL.md + scripts/ + REFERENCE.md pattern
+- **Documentation format**: Follows AAIF specification templates
+- **Interoperability**: Skills designed for ecosystem compatibility
+
+**Rationale**: Industry standards enable adoption beyond this hackathon. AAIF compliance ensures skills are production-grade.
+
+### VI. Documentation Completeness
+
+100% adherence to hackathon documentation requirements:
+- **All code generated through Skills** using Claude Code or Goose
+- **No manual code writing**: AI agents build everything using Skills
+- **Measurable token efficiency**: Every skill documents its efficiency metrics
+- **Complete audit trail**: PHRs capture every significant interaction
+
+**Rationale**: The hackathon judges documentation quality. Incomplete documentation is incomplete work.
+
+## Skills Development Standards
+
+All skills MUST follow this structure:
+
+```
+skill-name/
+├── SKILL.md           # ~100 tokens, minimal instructions
+├── scripts/           # Execute but never load (0 tokens)
+│   ├── main.sh        # Entry point
+│   └── helpers/       # Supporting scripts
+└── REFERENCE.md       # On-demand context (loaded when needed)
+```
+
+**Execution Contract**:
+1. Agent reads SKILL.md (small, fixed cost)
+2. Agent executes scripts via MCP code execution (0 context tokens)
+3. Agent reads REFERENCE.md only if script output requires clarification
+4. All MCP server calls happen INSIDE scripts, not in agent conversation
+
+**Verification Requirements**:
+- Each skill tested with single-prompt autonomy
+- Token efficiency measured and documented
+- Cross-agent verification (Claude Code + Goose)
+
+## LearnFlow Application Standards
+
+The LearnFlow application MUST follow cloud-native best practices:
+
+**Infrastructure**:
+- All components deployed on Kubernetes (Minikube for development)
+- Event-driven architecture using Kafka + Dapr
+- Microservices pattern with FastAPI + AI agents
+- Infrastructure as Code using Helm charts
+- GitOps with Argo CD for continuous deployment
+
+**Multi-Agent System**:
+Six specialized agents, each with clear responsibilities:
+1. **Triage Agent**: Routes learner requests to appropriate specialists
+2. **Concepts Agent**: Explains programming concepts and theory
+3. **Code Review Agent**: Reviews and improves code submissions
+4. **Debug Agent**: Helps identify and fix bugs
+5. **Exercise Agent**: Generates practice problems and challenges
+6. **Progress Agent**: Tracks learner progress and suggests next steps
+
+**Deployment Requirements**:
+- Minikube cluster running with 4 CPUs, 8GB RAM minimum
+- All services containerized and orchestrated
+- Health checks and readiness probes required
+- Structured logging to stdout/stderr
+
+## Constraints & Quality Gates
+
+### Technical Constraints
+
+- **Platform**: Must work on WSL for Windows users
+- **Prerequisites**: All tools installed and verified before development
+- **Repositories**: Two repositories (skills-library and learnflow-app)
+- **Integration**: No direct MCP server integration in agent config files
+- **Reusability**: Skills must be reusable across multiple projects
+
+### Success Criteria (All MUST Pass)
+
+- [ ] Environment fully set up and verified
+- [ ] Both repositories created with proper structure
+- [ ] Minikube cluster running and accessible
+- [ ] agents-md-gen skill working autonomously
+- [ ] k8s-foundation skill working autonomously
+- [ ] Claude Code and Goose both functional with skills
+- [ ] Verification script passes all checks
+- [ ] Token efficiency pattern demonstrated
+
+### Quality Gates (Blocking)
+
+Before marking any milestone complete:
+
+1. **Tools Verification**:
+   - Docker installed and running
+   - Minikube installed and cluster running
+   - Helm installed
+   - Claude Code functional
+   - Goose functional
+
+2. **Cluster Verification**:
+   - `kubectl cluster-info` returns valid cluster information
+   - All namespaces created as expected
+
+3. **Skills Verification**:
+   - Both agents can read and execute skills
+   - Single-prompt skill execution works end-to-end
+   - Token efficiency metrics documented
+
+4. **Audit Trail Verification**:
+   - Commit history shows proper agentic workflow
+   - PHRs created for significant interactions
+   - AGENTS.md files auto-generated
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Procedure
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. Propose amendment via PR or discussion
+2. Document rationale and impact assessment
+3. Update version according to semantic versioning:
+   - **MAJOR**: Backward-incompatible principle changes or removals
+   - **MINOR**: New principles, sections, or material expansions
+   - **PATCH**: Clarifications, wording improvements, typo fixes
+4. Update all dependent templates if principles change
+5. Record amendment in Sync Impact Report (HTML comment at top of file)
+
+### Compliance Requirements
+
+- All PRs MUST verify compliance with this constitution
+- Skills that violate principles MUST NOT be merged
+- Complexity deviations MUST be justified in writing
+- Use CLAUDE.md for runtime development guidance
+
+### Review Cadence
+
+- Constitution review before each major milestone
+- Principle violations surfaced in PR reviews
+- Quality gates enforced via verification scripts
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-28 | **Last Amended**: 2026-01-28

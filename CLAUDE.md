@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Bash 5.x (verification scripts), Python 3.11+ (skill scripts) + Docker, Minikube 1.32+, kubectl 1.28+, Helm 3.x, Claude Code CLI, Goose CLI (001-phase1-foundation-setup)
+- File system only (no database for Phase 1) (001-phase1-foundation-setup)
+
+## Recent Changes
+- 001-phase1-foundation-setup: Added Bash 5.x (verification scripts), Python 3.11+ (skill scripts) + Docker, Minikube 1.32+, kubectl 1.28+, Helm 3.x, Claude Code CLI, Goose CLI
